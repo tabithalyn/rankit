@@ -12,3 +12,7 @@ export default function Home() {
     </div>
   );
 }
+
+
+// we're getting somewhere !!! lol
+// move UsersTable to dashboard, make protected route

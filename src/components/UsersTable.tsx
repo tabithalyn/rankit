@@ -11,6 +11,7 @@ import {
 import DeleteUserButton from "./DeleteUserButton";
 import { User } from "@/db/schema";
 import EditUserButton from "./EditUserButton";
+import Link from "next/link";
 
 export default async function UsersTable() {
   const users = await getUsers();
@@ -30,7 +31,11 @@ export default async function UsersTable() {
         {users.map((user:User) => (
           <TableRow key={user.id}>
             <TableCell className="font-medium">{user.email}</TableCell>
-            <TableCell>{user.username}</TableCell>
+            <TableCell>
+              <Link href={`/dashboard/${user.id}`}>
+                {user.username}
+              </Link>
+            </TableCell>
             <TableCell>{user.createdAt?.toLocaleString()}</TableCell>
             <TableCell className="text-right">
               <EditUserButton user={user} />
